@@ -59,11 +59,5 @@ O desenvolvimento segue Scrum, com sprints organizadas por funcionalidade, e o a
 
 Projeto desenvolvido em dupla:
 
-- **Backend (este repositório):** Bianca Andrade
+- **Backend:** Bianca Andrade | [LinkedIn](https://www.linkedin.com/in/andradebianca/) · [GitHub](https://github.com/andradebianca)
 - **Frontend:** ----, consumindo esta API
-
-## Autora
-
-**Bianca Andrade**
-
-[LinkedIn](https://www.linkedin.com/in/andradebianca/) · [GitHub](https://github.com/andradebianca)
