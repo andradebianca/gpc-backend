@@ -11,21 +11,8 @@
 	<groupId>br.com.bianca</groupId>
 	<artifactId>gpc-api</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
-	<url/>
-	<licenses>
-		<license/>
-	</licenses>
-	<developers>
-		<developer/>
-	</developers>
-	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
-	</scm>
+	<name>gpc-api</name>
+	<description>API do sistema de gestão da congregação</description>
 	<properties>
 		<java.version>25</java.version>
 		<spring-modulith.version>2.2.0-M1</spring-modulith.version>
