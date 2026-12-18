@@ -4,10 +4,14 @@ CREATE TABLE pessoa (
     nome VARCHAR(150) NOT NULL,
     sexo VARCHAR(30) NOT NULL CHECK (sexo IN ('HOMEM', 'MULHER')),
     telefone VARCHAR(15) NOT NULL CHECK (telefone ~ '^[1-9][0-9]{9,14}$'),
-    data_batismo DATE CHECK (data_batismo IS NULL OR situacao = 'PUBLICADOR_BATIZADO'),
     situacao VARCHAR(30) NOT NULL CHECK (situacao IN ('ESTUDANTE', 'PUBLICADOR_NAO_BATIZADO', 'PUBLICADOR_BATIZADO')),
-    privilegio VARCHAR(30) CHECK (privilegio IS NULL OR (privilegio IN ('SERVO_MINISTERIAL', 'ANCIAO') AND sexo = 'HOMEM' AND situacao = 'PUBLICADOR_BATIZADO')),
-    pioneiro VARCHAR(30) CHECK (pioneiro IS NULL OR (pioneiro IN ('AUXILIAR', 'REGULAR') AND situacao = 'PUBLICADOR_BATIZADO')),
+    data_batismo DATE,
+    privilegio VARCHAR(30) CHECK (privilegio IN ('SERVO_MINISTERIAL', 'ANCIAO')),
+    pioneiro VARCHAR(30) CHECK (pioneiro IN ('AUXILIAR', 'REGULAR')),
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
-    UNIQUE (congregacao_id, id)
+
+    CONSTRAINT uq_pessoa_congregacao_id UNIQUE (congregacao_id, id),
+    CONSTRAINT ck_pessoa_data_batismo CHECK (data_batismo IS NULL OR situacao = 'PUBLICADOR_BATIZADO'),
+    CONSTRAINT ck_pessoa_privilegio CHECK (privilegio IS NULL OR (sexo = 'HOMEM' AND situacao = 'PUBLICADOR_BATIZADO')),
+    CONSTRAINT ck_pessoa_pioneiro CHECK (pioneiro IS NULL OR situacao = 'PUBLICADOR_BATIZADO')
 );
