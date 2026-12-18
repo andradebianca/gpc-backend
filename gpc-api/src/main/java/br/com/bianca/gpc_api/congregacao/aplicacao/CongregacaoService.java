@@ -6,7 +6,6 @@ import br.com.bianca.gpc_api.congregacao.dominio.Congregacao;
 import br.com.bianca.gpc_api.congregacao.dominio.CongregacaoRepository;
 import br.com.bianca.gpc_api.shared.dominio.Endereco;
 import br.com.bianca.gpc_api.shared.excecao.RecursoNaoEncontradoException;
-import jakarta.transaction.TransactionScoped;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
